@@ -1,0 +1,76 @@
+{
+  "name": "tutorial-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local-first Electron studio for project-based tutorial videos",
+  "main": "dist/electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run typecheck && vite build && node scripts/build-electron.mjs && node scripts/bundle-video.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:render": "tsx scripts/smoke-render.ts",
+    "start": "electron .",
+    "package": "npm run build && electron-builder --dir",
+    "test:desktop": "tsx scripts/smoke-desktop.ts",
+    "format": "prettier --write src electron scripts tests vite.config.ts",
+    "format:check": "prettier --check src electron scripts tests vite.config.ts",
+    "setup:browser": "playwright install chromium",
+    "test:walkthrough": "tsx scripts/smoke-walkthrough.ts",
+    "setup:native": "node scripts/setup-native.mjs",
+    "test:native": "tsx scripts/smoke-native.ts"
+  },
+  "build": {
+    "appId": "studio.tutorial.desktop",
+    "productName": "Tutorial Studio",
+    "asar": false,
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "resources/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.video",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Record scene voice-over for your tutorial videos."
+      }
+    }
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.536",
+    "@remotion/player": "4.0.536",
+    "@remotion/renderer": "4.0.536",
+    "ignore": "^7.0.12",
+    "kokoro-js": "1.2.1",
+    "lucide-react": "^1.58.0",
+    "mediabunny": "1.61.3",
+    "playwright": "^1.64.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.536",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7",
+    "@huggingface/transformers": "3.8.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "electron": "^44.8.0",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.9.10",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
